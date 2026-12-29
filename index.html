@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Ashwathi 🤍</title>
+  <meta name="description" content="A cinematic birthday experience for Ashwathi — future doctor." />
+
+  <!-- Fonts: Playfair (serif) + Dancing Script (cursive) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== PRELOADER ===== -->
+  <div id="preloader">
+    <div class="loader-eye"><span></span></div>
+    <p class="loader-text">preparing her world…</p>
+  </div>
+
+  <!-- ===== TOP PROGRESS BAR ===== -->
+  <div id="progress"><i id="progress-fill"></i></div>
+
+  <!-- ===== FIXED VIDEO STAGE (pinned, scroll-driven) ===== -->
+  <section id="stage">
+    <div class="stage-inner">
+
+      <!-- Layer 1: the dreamer (Video 2) -->
+      <video id="v-dream" class="layer"
+             src="assets/videos/dream.webm"
+             poster="assets/images/poster-dream.jpg"
+             muted loop playsinline preload="auto" tabindex="-1"></video>
+
+      <!-- Layer 2: the reveal (Video 1) -->
+      <video id="v-reveal" class="layer"
+             src="assets/videos/reveal.webm"
+             poster="assets/images/poster-reveal.jpg"
+             muted loop playsinline preload="auto" tabindex="-1"></video>
+
+      <!-- Color wash: peach -> lavender morph -->
+      <div id="color-wash"></div>
+
+      <!-- The portal glow (expands from center during transition) -->
+      <div id="portal"></div>
+
+      <!-- Soft vignette for cinematic edges -->
+      <div id="vignette"></div>
+
+      <!-- Scroll hint (fades after first scroll) -->
+      <div id="scroll-hint"><span>scroll to enter her dream</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL GIFT CARD (after the cinematic intro) ===== -->
+  <section id="gift">
+    <div class="card">
+      <p class="eyebrow">to our future doctor</p>
+      <h1 class="name">Ashwathi</h1>
+      <p class="wish">
+        From a girl dreaming among snowflakes and stickers,
+        to a healer wearing the white coat — may this year
+        be the one where every dream starts to come true. 🤍
+      </p>
+      <div class="actions">
+        <button id="music-btn" class="btn ghost">🎵 music off</button>
+        <a href="#gift" id="replay-btn" class="btn solid">↺ replay the story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Optional background music -->
+  <audio id="bg-music" src="assets/audio/music.mp3" loop preload="none"></audio>
+
+  <!-- GSAP + ScrollTrigger (CDN, no build) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+/* ============ RESET + TOKENS ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root{
+  --peach:   #f7d9b8;
+  --peach-2: #f3c79a;
+  --lav:     #c9b8e8;
+  --lav-2:   #e9e2f6;
+  --ink:     #2f2a3a;
+  --cream:   #fbf6ef;
+}
+html, body { height: 100%; }
+body{
+  font-family: 'Playfair Display', serif;
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+img, video { display: block; }
+
+/* ============ PRELOADER ============ */
+#preloader{
+  position: fixed; inset: 0; z-index: 999;
+  display: grid; place-items: center; gap: 18px;
+  background: radial-gradient(circle at 50% 45%, #fff7ec, var(--peach));
+  transition: opacity .8s ease, visibility .8s;
+}
+#preloader.done{ opacity: 0; visibility: hidden; }
+.loader-eye{
+  width: 64px; height: 64px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #1b3a8f 0 22%, #fff 23% 40%, #2f6fd6 41% 60%, #122a63 61% 100%);
+  box-shadow: 0 0 30px rgba(47,111,214,.5);
+  animation: blink 1.6s ease-in-out infinite;
+}
+.loader-eye span{ display:block; }
+@keyframes blink{ 0%,92%,100%{transform:scaleY(1)} 96%{transform:scaleY(.1)} }
+.loader-text{ font-family:'Dancing Script',cursive; font-size:1.4rem; color:#7a6a93; }
+
+/* ============ PROGRESS BAR ============ */
+#progress{
+  position: fixed; top:0; left:0; right:0; height:3px; z-index:900;
+  background: rgba(0,0,0,.06);
+}
+#progress-fill{
+  display:block; height:100%; width:0%;
+  background: linear-gradient(90deg, var(--peach-2), var(--lav));
+  box-shadow: 0 0 12px var(--lav);
+}
+
+/* ============ FIXED STAGE ============ */
+#stage{ height: 320vh; position: relative; }   /* scroll length = 320vh */
+.stage-inner{
+  position: sticky; top: 0; height: 100vh; width: 100%;
+  overflow: hidden; background: var(--peach);
+}
+.layer{
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; will-change: transform, opacity, filter;
+}
+/* reveal starts hidden + zoomed (portal lands into it) */
+#v-reveal{ opacity: 0; transform: scale(2.2); filter: blur(14px); }
+
+/* color wash sits ABOVE videos, below portal */
+#color-wash{
+  position:absolute; inset:0; pointer-events:none; opacity:0;
+  background: radial-gradient(circle at 50% 50%, #fff7ec 0%, var(--lav-2) 45%, var(--lav) 100%);
+  mix-blend-mode: normal;
+}
+/* the glowing portal iris */
+#portal{
+  position:absolute; top:50%; left:50%;
+  width: 40px; height: 40px; border-radius: 50%;
+  transform: translate(-50%,-50%) scale(0);
+  background: radial-gradient(circle, #fff 0%, #ffe9c7 35%, rgba(255,233,199,0) 70%);
+  box-shadow: 0 0 80px 30px rgba(255,240,210,.8);
+  pointer-events:none; opacity:0;
+}
+#vignette{
+  position:absolute; inset:0; pointer-events:none;
+  box-shadow: inset 0 0 180px 40px rgba(40,30,60,.18);
+}
+
+/* scroll hint */
+#scroll-hint{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  font-family:'Dancing Script',cursive; font-size:1.25rem; color:#6f5f86;
+  transition: opacity .5s;
+}
+#scroll-hint i{
+  width:22px; height:36px; border:2px solid #6f5f86; border-radius:14px; position:relative;
+}
+#scroll-hint i::after{
+  content:""; position:absolute; top:6px; left:50%; width:4px; height:8px;
+  background:#6f5f86; border-radius:3px; transform:translateX(-50%);
+  animation: wheel 1.4s ease-in-out infinite;
+}
+@keyframes wheel{ 0%{opacity:0;transform:translate(-50%,0)} 40%{opacity:1} 100%{opacity:0;transform:translate(-50%,12px)} }
+
+/* ============ GIFT CARD ============ */
+#gift{
+  min-height: 100vh; display: grid; place-items: center; padding: 60px 24px;
+  background: linear-gradient(180deg, var(--lav-2), var(--cream));
+  position: relative;
+}
+.card{
+  max-width: 640px; text-align:center; padding: 48px 36px; border-radius: 28px;
+  background: rgba(255,255,255,.55); backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 30px 80px rgba(90,70,130,.18);
+}
+.eyebrow{ letter-spacing:.35em; text-transform:uppercase; font-size:.72rem; color:#8a7aa6; }
+.name{ font-family:'Dancing Script',cursive; font-size: clamp(3rem, 9vw, 5.5rem); color:#3a6ea5; margin: 6px 0 18px; }
+.wish{ font-size:1.05rem; line-height:1.8; color:#4a4258; }
+.actions{ margin-top: 28px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.btn{
+  font-family:'Playfair Display',serif; font-size:.95rem; cursor:pointer;
+  padding: 12px 22px; border-radius: 999px; border:none; transition: transform .25s, box-shadow .25s;
+}
+.btn:hover{ transform: translateY(-3px); }
+.btn.solid{ background:#3a6ea5; color:#fff; box-shadow:0 10px 24px rgba(58,110,165,.35); }
+.btn.ghost{ background:transparent; color:#6f5f86; border:1px solid #c9b8e8; }
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+  #stage{ height: 100vh; }
+  .stage-inner{ position: relative; }
+  #v-dream{ display:none; }
+  #v-reveal{ opacity:1; transform:none; filter:none; }
+  #portal, #color-wash, #scroll-hint{ display:none; }
+}
